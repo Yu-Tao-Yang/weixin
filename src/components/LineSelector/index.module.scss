@@ -1,0 +1,53 @@
+@use '@/styles/variables.scss' as *;
+
+.scroll {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.row {
+  display: inline-flex;
+  align-items: center;
+  padding: $spacing-xs 0;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: $button-height-sm;
+  padding: 0 $spacing-md;
+  margin-right: $spacing-sm;
+  background-color: $color-bg-card;
+  border: 2rpx solid $color-border;
+  border-radius: $radius-button;
+  white-space: nowrap;
+  transition: all $transition-base;
+
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.98);
+  }
+}
+
+.chipActive {
+  background-color: $color-primary;
+  border-color: $color-primary;
+
+  .chipText {
+    color: $color-text-white;
+  }
+}
+
+.dot {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: $radius-round;
+  margin-right: $spacing-xs;
+  flex-shrink: 0;
+}
+
+.chipText {
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+}

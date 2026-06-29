@@ -1,0 +1,211 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: $color-bg-page;
+}
+
+// 顶部状态栏
+.header {
+  padding: $spacing-md $page-padding $spacing-lg;
+  background: linear-gradient(135deg, $color-header-bg 0%, #243b6b 100%);
+}
+
+.headerTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.clockBox {
+  display: flex;
+  align-items: baseline;
+}
+
+.clock {
+  font-size: 56rpx;
+  font-weight: $font-weight-bold;
+  color: $color-text-white;
+  letter-spacing: 2rpx;
+}
+
+.lineName {
+  margin-left: $spacing-md;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-white;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  height: 48rpx;
+  padding: 0 $spacing-md;
+  border-radius: $radius-button;
+}
+
+.statusOn {
+  background-color: rgba(19, 194, 194, 0.18);
+  .statusDot {
+    background-color: $color-accent;
+  }
+  .statusText {
+    color: $color-accent;
+  }
+}
+
+.statusOff {
+  background-color: rgba(245, 63, 63, 0.18);
+  .statusDot {
+    background-color: $color-error;
+  }
+  .statusText {
+    color: $color-error;
+  }
+}
+
+.statusDot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: $radius-round;
+  margin-right: $spacing-xs;
+}
+
+.statusText {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+}
+
+.runningInfo {
+  display: block;
+  margin-top: $spacing-sm;
+  font-size: $font-size-sm;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+// 方向切换
+.dirBar {
+  display: flex;
+  padding: $spacing-md $page-padding 0;
+}
+
+.dirTab {
+  flex: 1;
+  height: $button-height-sm;
+  margin-right: $spacing-sm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $color-bg-card;
+  border: 2rpx solid $color-border;
+  border-radius: $radius-md;
+  transition: all $transition-base;
+
+  &:last-child {
+    margin-right: 0;
+  }
+
+  &:active {
+    opacity: 0.9;
+  }
+}
+
+.dirTabActive {
+  background-color: rgba(23, 99, 230, 0.08);
+  border-color: $color-primary;
+  .dirText {
+    color: $color-primary;
+    font-weight: $font-weight-semibold;
+  }
+}
+
+.dirText {
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+  @include text-ellipsis;
+}
+
+// 到站卡片
+.etaCard {
+  margin: $spacing-md $page-padding 0;
+  padding: $spacing-lg;
+  display: flex;
+  align-items: center;
+  background-color: $color-bg-card;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-card;
+}
+
+.etaLeft {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-right: 2rpx solid $color-divider;
+  padding-right: $spacing-md;
+}
+
+.etaRight {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding-left: $spacing-lg;
+}
+
+.etaLabel {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+  margin-bottom: $spacing-xs;
+}
+
+.etaStation {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  @include text-ellipsis;
+}
+
+.etaValue {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $color-primary;
+  @include text-ellipsis;
+}
+
+.etaSub {
+  margin-top: 2rpx;
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}
+
+// 横向线路图容器（固定高度）
+.mapWrap {
+  flex-shrink: 0;
+  height: 280rpx;
+  margin: $spacing-md $page-padding $spacing-md;
+  padding: 0 50rpx;
+  box-sizing: border-box;
+  background-color: $color-bg-card;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-card;
+  overflow: hidden;
+}
+
+// 线路图下方实景图片，填充剩余空间
+.photoWrap {
+  flex: 1;
+  min-height: 0;
+  margin: 0 $page-padding $spacing-md;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  box-shadow: $shadow-card;
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+  display: block;
+}

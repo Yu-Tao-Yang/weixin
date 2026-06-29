@@ -1,0 +1,183 @@
+@use '@/styles/variables.scss' as *;
+
+// 横向轨道容器（铺满父容器宽度，不滚动）
+.track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+// 轨道基准线（灰底，整条铺满）
+.railBase {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 92rpx;
+  height: 12rpx;
+  border-radius: 6rpx;
+  background-color: #e9ecf2;
+  box-shadow: inset 0 2rpx 4rpx rgba(0, 0, 0, 0.04);
+  z-index: 1;
+}
+
+// 已行进高亮轨道（渐变色，从左侧延伸到列车头部）
+.railActive {
+  position: absolute;
+  left: 0;
+  top: 92rpx;
+  height: 12rpx;
+  border-radius: 6rpx;
+  z-index: 2;
+  transition: width $transition-slow linear;
+}
+
+// 站点列：以站点中心为基准
+.stationCol {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%); // 让 left 表示站点中心
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 84rpx;
+  z-index: 3;
+}
+
+// 站点圆点（外圈）
+.node {
+  margin-top: 78rpx;
+  width: 32rpx;
+  height: 32rpx;
+  border-radius: $radius-round;
+  border: 5rpx solid $color-primary;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.12);
+  transition: all $transition-base;
+}
+
+// 圆点内芯
+.nodeInner {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: $radius-round;
+  background-color: #ffffff;
+  opacity: 0;
+  transition: opacity $transition-base;
+}
+
+.nodePassed {
+  .nodeInner {
+    opacity: 1;
+  }
+}
+
+.nodeSelected {
+  width: 40rpx;
+  height: 40rpx;
+  margin-top: 74rpx;
+  border-width: 6rpx;
+  box-shadow: 0 0 0 8rpx rgba(23, 99, 230, 0.16), 0 4rpx 10rpx rgba(23, 99, 230, 0.25);
+
+  .nodeInner {
+    width: 14rpx;
+    height: 14rpx;
+    opacity: 1;
+  }
+}
+
+.stationName {
+  margin-top: $spacing-sm;
+  width: 92rpx;
+  font-size: 20rpx;
+  color: $color-text-secondary;
+  text-align: center;
+  white-space: normal;
+  line-height: $line-height-tight;
+}
+
+.stationNameSelected {
+  font-weight: $font-weight-semibold;
+  color: $color-primary;
+}
+
+.tagStart,
+.tagEnd {
+  margin-top: $spacing-xs;
+  padding: 2rpx 10rpx;
+  font-size: 18rpx;
+  color: $color-text-white;
+  border-radius: $radius-xs;
+  white-space: nowrap;
+}
+
+.tagStart {
+  background-color: $color-success;
+}
+
+.tagEnd {
+  background-color: $color-warning;
+}
+
+// ============== 列车标记（胶囊车厢 + 指向针） ==============
+.train {
+  position: absolute;
+  top: 22rpx;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: left $transition-slow linear;
+}
+
+// 车身：圆角胶囊，带高光与阴影
+.trainBody {
+  width: 60rpx;
+  height: 44rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6rpx 14rpx rgba(23, 99, 230, 0.4), inset 0 4rpx 6rpx rgba(255, 255, 255, 0.35);
+  border: 2rpx solid rgba(255, 255, 255, 0.6);
+}
+
+.trainIcon {
+  font-size: 30rpx;
+  line-height: 1;
+  // 🚄 默认车头朝左，行进方向向右，故水平翻转让车头朝行进方向
+  transform: scaleX(-1);
+}
+
+// 车身下方指向轨道的小三角
+.trainPin {
+  width: 0;
+  height: 0;
+  margin-top: -2rpx;
+  border-left: 10rpx solid transparent;
+  border-right: 10rpx solid transparent;
+  border-top: 14rpx solid $color-primary;
+  filter: drop-shadow(0 2rpx 2rpx rgba(0, 0, 0, 0.15));
+}
+
+// 停靠时的呼吸光晕动画
+.trainDwell {
+  .trainBody {
+    animation: pulse 1.2s ease-in-out infinite;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    box-shadow: 0 6rpx 14rpx rgba(23, 99, 230, 0.4), inset 0 4rpx 6rpx rgba(255, 255, 255, 0.35);
+  }
+  50% {
+    box-shadow: 0 6rpx 20rpx rgba(23, 99, 230, 0.7), inset 0 4rpx 6rpx rgba(255, 255, 255, 0.5);
+  }
+}
